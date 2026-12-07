@@ -1,0 +1,74 @@
+local guiCode = [==[
+    -- ===== Added: R63 Clothes Control GUI =====
+    local R63GUI = Instance.new("ScreenGui")
+    R63GUI.Name = "R63ClothesGUI"
+    R63GUI.ResetOnSpawn = false
+    R63GUI.Parent = Player:WaitForChild("PlayerGui")
+    local R63Frame = Instance.new("Frame")
+    R63Frame.Size = UDim2.fromOffset(220, 170)
+    R63Frame.Position = UDim2.new(0, 10, 1, -185)
+    R63Frame.BackgroundColor3 = Color3.fromRGB(25,25,35)
+    R63Frame.BackgroundTransparency = 0.15
+    R63Frame.BorderSizePixel = 0
+    R63Frame.Active = true
+    R63Frame.Parent = R63GUI
+    local function R63Btn(y, text, color)
+        local b = Instance.new("TextButton")
+        b.Size = UDim2.new(1, -16, 0, 30)
+        b.Position = UDim2.new(0, 8, 0, y)
+        b.BackgroundColor3 = color
+        b.BorderSizePixel = 0
+        b.Text = text
+        b.TextColor3 = Color3.new(1,1,1)
+        b.Font = Enum.Font.GothamBold
+        b.TextScaled = true
+        b.Parent = R63Frame
+        return b
+    end
+    local R63Title = Instance.new("TextLabel")
+    R63Title.Size = UDim2.new(1, -16, 0, 20)
+    R63Title.Position = UDim2.new(0, 8, 0, 4)
+    R63Title.BackgroundTransparency = 1
+    R63Title.Text = "R63 Clothes"
+    R63Title.TextColor3 = Color3.fromRGB(255,200,80)
+    R63Title.Font = Enum.Font.GothamBold
+    R63Title.TextScaled = true
+    R63Title.Parent = R63Frame
+    local R63On = R63Btn(30, "Clothes ON", Color3.fromRGB(70,180,90))
+    R63On.MouseButton1Click:Connect(function()
+        if not PlayerData[Player.Name] then return end
+        PlayerData[Player.Name].UVToggle = true
+        Function.CharacterExecute(Player.Character, Player.Name)
+        warn("Clothes ON")
+    end)
+    local R63Off = R63Btn(68, "Clothes OFF", Color3.fromRGB(200,70,70))
+    R63Off.MouseButton1Click:Connect(function()
+        if not PlayerData[Player.Name] then return end
+        PlayerData[Player.Name].UVToggle = false
+        Function.CharacterExecute(Player.Character, Player.Name)
+        warn("Clothes OFF")
+    end)
+    local R63Morph = R63Btn(106, "Cycle R63 Morph", Color3.fromRGB(90,140,255))
+    R63Morph.MouseButton1Click:Connect(function()
+        if not PlayerData[Player.Name] then return end
+        local partList = Function.PartListDefault()
+        local keys = {}
+        for k in pairs(partList) do table.insert(keys, k) end
+        currentMorph = currentMorph + 1
+        if currentMorph > #keys then currentMorph = 1 end
+        local morph = keys[currentMorph]
+        PlayerData[Player.Name].SelectedMorph = Function.PartListDefault()[morph]
+        Function.CharacterExecute(Player.Character, Player.Name)
+        warn("Morph changed to " .. morph)
+    end)
+]==]
+
+local src = game:HttpGet("https://raw.githubusercontent.com/clemonlang/clemon_roclothes/refs/heads/main/ClemonRC.lua")
+local marker = "\nend\n\ntask.wait(1)\nrun(Players.LocalPlayer)"
+local pos = string.find(src, marker, 1, true)
+if pos then
+    src = src:sub(1, pos-1) .. guiCode .. src:sub(pos)
+else
+    warn("R63 Clothes GUI: marker not found, running original")
+end
+loadstring(src)()
